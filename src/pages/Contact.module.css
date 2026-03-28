@@ -1,0 +1,146 @@
+/* ── Page hero ── */
+.pageHero {
+  min-height: 42vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; padding-top: var(--nav-height, 82px);
+}
+.pageHeroBg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center 30%; z-index: 0;
+}
+.pageHeroOverlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: rgba(13, 7, 0, 0.78);
+}
+.pageHeroContent {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 2rem;
+  animation: fadeInUp 1s ease forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 900; color: var(--white);
+  margin: 0.8rem 0 1rem;
+}
+.pageTitle em { font-style: italic; color: var(--gold); }
+.pageSub { font-size: 1.15rem; font-style: italic; color: rgba(244,234,208,.72); }
+
+/* ── Contact section ── */
+.contactSection {
+  padding: 6rem 0;
+  background: linear-gradient(to bottom, var(--brown-dark), var(--brown) 50%, var(--brown-dark));
+  position: relative; z-index: 1;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+/* Hours */
+.hoursGrid {
+  margin: 1.6rem 0 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hoursRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+}
+
+.hoursRow:last-child { border-bottom: none; }
+
+.hoursDay {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.hoursDots {
+  border-top: 1px dotted rgba(201, 168, 76, 0.2);
+  margin-top: 2px;
+}
+
+.hoursTime {
+  font-family: var(--font-display);
+  font-size: 0.93rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* Contact details */
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.contactRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+}
+
+.contactRow:last-child { border-bottom: none; }
+
+.contactIcon {
+  font-size: 1.1rem;
+  width: 26px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contactLabel {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.contactVal {
+  font-size: 0.95rem;
+  color: var(--cream-dark);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a.contactVal:hover { color: var(--gold); }
+
+/* ── Map section ── */
+.mapSection {
+  padding: 5rem 0 6rem;
+  background: linear-gradient(to bottom, var(--brown-dark), var(--green) 40%, var(--brown-dark));
+  position: relative; z-index: 1;
+}
+
+.mapGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .contactGrid,
+  .mapGrid { grid-template-columns: 1fr; gap: 3rem; }
+}

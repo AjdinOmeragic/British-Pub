@@ -1,0 +1,59 @@
+.flag {
+  flex-shrink: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bordered {
+  border: 1.5px solid var(--gold);
+}
+
+.animated {
+  animation: flagWave 3.5s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes flagWave {
+  0%,  100% { transform: perspective(300px) rotateY(0deg); }
+  30%        { transform: perspective(300px) rotateY(-8deg) scaleX(0.96); }
+  70%        { transform: perspective(300px) rotateY(5deg) scaleX(0.98); }
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: #012169;
+}
+
+.diag {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 3px), white calc(50% - 3px), white calc(50% + 3px), transparent calc(50% + 3px)),
+    linear-gradient(to bottom left,  transparent calc(50% - 3px), white calc(50% - 3px), white calc(50% + 3px), transparent calc(50% + 3px));
+}
+
+.diagRed {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), #c8102e calc(50% - 1.5px), #c8102e calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(to bottom left,  transparent calc(50% - 1.5px), #c8102e calc(50% - 1.5px), #c8102e calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+
+.cross {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,  transparent calc(50% - 4px), white calc(50% - 4px), white calc(50% + 4px), transparent calc(50% + 4px)),
+    linear-gradient(to bottom, transparent calc(50% - 4px), white calc(50% - 4px), white calc(50% + 4px), transparent calc(50% + 4px));
+}
+
+.crossRed {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,  transparent calc(50% - 2.5px), #c8102e calc(50% - 2.5px), #c8102e calc(50% + 2.5px), transparent calc(50% + 2.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 2.5px), #c8102e calc(50% - 2.5px), #c8102e calc(50% + 2.5px), transparent calc(50% + 2.5px));
+}

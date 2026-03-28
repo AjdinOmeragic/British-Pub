@@ -1,0 +1,140 @@
+.footer {
+  background: #060400;
+  border-top: 2px solid rgba(201, 168, 76, 0.25);
+  padding: 3rem 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.brandSub {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 234, 208, 0.4);
+}
+
+.tagline {
+  font-style: italic;
+  color: rgba(244, 234, 208, 0.45);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+/* Column titles */
+.colTitle {
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  font-weight: 400;
+}
+
+/* Nav links */
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footerLink {
+  font-size: 0.92rem;
+  color: rgba(244, 234, 208, 0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footerLink:hover {
+  color: var(--gold);
+}
+
+/* Visit list */
+.visitList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.visitAddress {
+  font-size: 0.88rem;
+  color: rgba(244, 234, 208, 0.38);
+}
+
+.hours {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* Bottom bar */
+.bottom {
+  border-top: 1px solid rgba(201, 168, 76, 0.1);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.copy {
+  font-size: 0.78rem;
+  color: rgba(244, 234, 208, 0.28);
+}
+
+.madeWith {
+  font-size: 0.78rem;
+  color: rgba(244, 234, 208, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brandCol {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brandCol {
+    grid-column: span 1;
+  }
+}

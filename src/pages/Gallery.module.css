@@ -1,0 +1,190 @@
+/* ── Page hero ── */
+.pageHero {
+  min-height: 42vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; padding-top: var(--nav-height, 82px);
+}
+.pageHeroBg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center 40%; z-index: 0;
+}
+.pageHeroOverlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: rgba(13, 7, 0, 0.72);
+}
+.pageHeroContent {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 2rem;
+  animation: fadeInUp 1s ease forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 900; color: var(--white);
+  margin: 0.8rem 0 1rem;
+}
+.pageTitle em { font-style: italic; color: var(--gold); }
+.pageSub { font-size: 1.1rem; font-style: italic; color: rgba(244,234,208,.65); }
+
+/* ── Gallery grid ── */
+.gallerySection {
+  padding: 0;
+  background: var(--brown-dark);
+  position: relative; z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 300px 300px;
+  gap: 3px;
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+}
+
+.cell.wide { grid-column: span 2; }
+.cell.tall { grid-row: span 2; }
+
+.cell img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.cell:hover img,
+.cell:focus-visible img {
+  transform: scale(1.06);
+}
+
+.goldBar {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold); opacity: 0; transition: opacity 0.3s;
+  z-index: 2;
+}
+
+.cell:hover .goldBar,
+.cell:focus-visible .goldBar {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,7,0,0.88) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.35s;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 1.4rem; z-index: 1;
+}
+
+.cell:hover .overlay,
+.cell:focus-visible .overlay {
+  opacity: 1;
+}
+
+.overlayCaption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--cream);
+}
+
+.overlayZoom {
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* ── Lightbox ── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0, 0, 0, 0.93);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  animation: lbFadeIn 0.2s ease;
+}
+
+@keyframes lbFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lbClose {
+  position: absolute; top: 1.5rem; right: 2rem;
+  background: none; border: none; color: var(--gold);
+  font-size: 2.2rem; cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 1;
+}
+
+.lbClose:hover { transform: rotate(90deg); }
+
+.lbContent {
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+
+.lbContent img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+}
+
+.lbCaption {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--cream-dark);
+  font-size: 1rem;
+}
+
+.lbNav {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  font-size: 2.5rem;
+  width: 50px; height: 70px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.lbNav:hover { background: rgba(201, 168, 76, 0.3); }
+.lbPrev { left: 1.5rem; }
+.lbNext { right: 1.5rem; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 240px 240px 240px;
+  }
+  .cell.wide { grid-column: span 2; }
+  .cell.tall { grid-row: span 1; }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .cell { height: 260px; }
+  .cell.wide, .cell.tall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .lbNav { display: none; }
+}

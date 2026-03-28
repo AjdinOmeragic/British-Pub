@@ -1,0 +1,307 @@
+/* ════════════════════════════════════════
+   NAVBAR  —  82px tall, crest, lang switch
+════════════════════════════════════════ */
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  height: var(--nav-height, 82px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.2rem;
+  background: rgba(10, 6, 0, 0.97);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.navbar.scrolled {
+  border-bottom-color: rgba(201, 168, 76, 0.4);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Brand / logo ── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.crestWrap {
+  filter: drop-shadow(0 0 8px rgba(201, 168, 76, 0.25));
+  transition: filter 0.3s;
+}
+
+.brand:hover .crestWrap {
+  filter: drop-shadow(0 0 14px rgba(201, 168, 76, 0.5));
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.brandRule {
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  width: 100%;
+  opacity: 0.5;
+}
+
+.brandSub {
+  font-family: var(--font-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 234, 208, 0.45);
+}
+
+/* ── Desktop nav links ── */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 0 1rem;
+}
+
+.link {
+  display: block;
+  padding: 0.45rem 1.1rem;
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 234, 208, 0.65);
+  position: relative;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 1.1rem; right: 1.1rem;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.link:hover,
+.link.active {
+  color: var(--gold);
+}
+
+.link:hover::after,
+.link.active::after {
+  transform: scaleX(1);
+}
+
+/* ── Right controls ── */
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* Language switcher */
+.langSwitch {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.langBtn {
+  background: transparent;
+  border: none;
+  color: rgba(244, 234, 208, 0.45);
+  font-family: var(--font-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.langBtn:hover {
+  color: var(--gold);
+  background: rgba(201, 168, 76, 0.08);
+}
+
+.langActive {
+  background: rgba(201, 168, 76, 0.15) !important;
+  color: var(--gold) !important;
+}
+
+.langDivider {
+  color: rgba(201, 168, 76, 0.2);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+/* CTA button */
+.ctaLink {
+  display: inline-block;
+  padding: 0.5rem 1.3rem;
+  background: var(--gold);
+  color: var(--brown);
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.ctaLink:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+/* ── Hamburger ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* ══════════════════════════════════════
+   MOBILE OVERLAY
+══════════════════════════════════════ */
+.mobileOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 5, 0, 0.98);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.mobileOverlay.open {
+  display: flex;
+}
+
+.mobileClose {
+  position: absolute;
+  top: 1.5rem; right: 2rem;
+  background: none; border: none;
+  font-size: 2rem;
+  color: var(--gold);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.mobileClose:hover { transform: rotate(90deg); }
+
+.mobileCrest {
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 16px rgba(201, 168, 76, 0.3));
+}
+
+.mobileLang {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mobileLangBtn {
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  color: rgba(244, 234, 208, 0.55);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobileLangBtn:hover { color: var(--gold); border-color: var(--gold); }
+.mobileLangActive { color: var(--gold) !important; border-color: var(--gold) !important; background: rgba(201, 168, 76, 0.14) !important; }
+
+.mobileLinks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.mobileLink {
+  display: block;
+  padding: 0.75rem 2.5rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  font-style: italic;
+  color: rgba(244, 234, 208, 0.8);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.mobileLink:hover,
+.mobileLinkActive {
+  color: var(--gold);
+}
+
+.mobileCta {
+  margin-top: 1rem;
+  color: var(--gold) !important;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: 2px;
+  font-style: normal !important;
+  font-size: 1.1rem !important;
+  padding: 0.7rem 2.5rem !important;
+  font-family: var(--font-accent) !important;
+  letter-spacing: 0.1em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .links, .rightControls { display: none; }
+  .hamburger { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .brandName { font-size: 1.3rem; }
+}

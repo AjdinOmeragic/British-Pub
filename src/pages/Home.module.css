@@ -1,0 +1,410 @@
+/* ════════════════════════════════════════
+   HOME PAGE
+════════════════════════════════════════ */
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--nav-height, 82px);
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(13, 7, 0, 0.65) 0%, rgba(13, 7, 0, 0.3) 45%, rgba(13, 7, 0, 0.8) 100%),
+    radial-gradient(ellipse at 30% 60%, rgba(201, 168, 76, 0.07) 0%, transparent 60%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 920px;
+  padding: 0 2rem;
+  animation: heroIn 1.4s ease forwards;
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.4rem 1.4rem;
+  margin-bottom: 2rem;
+  border-radius: 1px;
+}
+
+.dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 5.8rem);
+  font-weight: 900;
+  line-height: 1.06;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 50px rgba(0, 0, 0, 0.7);
+}
+
+.heroTitle em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.heroSub {
+  font-size: 1.22rem;
+  font-style: italic;
+  color: rgba(244, 234, 208, 0.85);
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.heroBtns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.heroScroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(244, 234, 208, 0.4);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  z-index: 2;
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+.heroScrollLine {
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(to bottom, rgba(201, 168, 76, 0.6), transparent);
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(7px); }
+}
+
+/* ── Beers ── */
+.beers {
+  padding: 6rem 0;
+  background: linear-gradient(to bottom, var(--brown-dark) 0%, var(--brown) 50%, var(--brown-dark) 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.centerHead {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.beersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.4rem;
+}
+
+.centerCta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* ── Atmosphere ── */
+.atmosphere {
+  padding: 6rem 0;
+  background: linear-gradient(to bottom, var(--brown-dark), var(--green) 50%, var(--brown-dark));
+  position: relative;
+  z-index: 1;
+}
+
+.atmGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.atmPillars {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  margin-top: 2rem;
+}
+
+.atmPillar {
+  display: flex;
+  gap: 1.4rem;
+  align-items: flex-start;
+}
+
+.atmNum {
+  font-family: var(--font-accent);
+  font-size: 2.2rem;
+  color: rgba(201, 168, 76, 0.2);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 44px;
+}
+
+.atmPillarTitle {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.45rem;
+}
+
+.atmPillarText {
+  font-size: 0.97rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.atmFeats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 2.2rem;
+}
+
+.atmFeat {
+  background: rgba(201, 168, 76, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.atmFeat:hover {
+  border-color: var(--border-hover);
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.atmFeatIcon { font-size: 1.3rem; }
+
+.atmFeatName {
+  font-size: 0.9rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+}
+
+.atmPhotoWrap {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.3s;
+}
+
+.atmPhotoWrap:hover {
+  border-color: var(--border-hover);
+}
+
+.atmPhotoWrap img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.atmCaption {
+  padding: 1rem 1.4rem;
+  background: linear-gradient(to top, rgba(13, 7, 0, 0.92) 0%, transparent 100%);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(244, 234, 208, 0.7);
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+}
+
+/* ── Showcase ── */
+.showcase {
+  padding: 2rem 0 6rem;
+  background: var(--brown-dark);
+  position: relative;
+  z-index: 1;
+}
+
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 340px;
+  gap: 4px;
+}
+
+.scCell {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.scCell.tall {
+  grid-row: span 1;
+}
+
+.scCell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.scCell:hover img {
+  transform: scale(1.05);
+}
+
+.scGoldBar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 0.35s;
+  z-index: 2;
+}
+
+.scCell:hover .scGoldBar {
+  opacity: 1;
+}
+
+.scOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 7, 0, 0.85) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.4rem;
+  z-index: 1;
+}
+
+.scCell:hover .scOverlay {
+  opacity: 1;
+}
+
+.scOverlay span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--cream);
+}
+
+/* ── Book Banner ── */
+.bookBanner {
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bookBannerBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--green) 0%, var(--brown) 100%);
+  z-index: 0;
+}
+
+.bookBannerBg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.08) 0%, transparent 65%);
+}
+
+.bookBtns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .atmGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .showcaseGrid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 260px;
+  }
+
+  .scCell.tall {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .showcaseGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .scCell {
+    height: 260px;
+  }
+
+  .scCell.tall {
+    grid-row: span 1;
+  }
+}
+
+/* ── Carousel section ── */
+.carouselSection {
+  padding: 5rem 0 2rem;
+  background: linear-gradient(to bottom, var(--brown-dark) 0%, var(--green) 50%, var(--brown-dark) 100%);
+  position: relative;
+  z-index: 1;
+}

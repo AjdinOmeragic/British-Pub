@@ -1,0 +1,65 @@
+.watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 700px);
+  aspect-ratio: 2 / 1;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.watermark.visible {
+  opacity: 1;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: #012169;
+}
+
+.diag {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 8px), white calc(50% - 8px), white calc(50% + 8px), transparent calc(50% + 8px)),
+    linear-gradient(to bottom left,  transparent calc(50% - 8px), white calc(50% - 8px), white calc(50% + 8px), transparent calc(50% + 8px));
+}
+
+.diagRed {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 4px), #c8102e calc(50% - 4px), #c8102e calc(50% + 4px), transparent calc(50% + 4px)),
+    linear-gradient(to bottom left,  transparent calc(50% - 4px), #c8102e calc(50% - 4px), #c8102e calc(50% + 4px), transparent calc(50% + 4px));
+}
+
+.cross {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,  transparent calc(50% - 9%),  white  calc(50% - 9%),  white  calc(50% + 9%),  transparent calc(50% + 9%)),
+    linear-gradient(to bottom, transparent calc(50% - 13%), white  calc(50% - 13%), white  calc(50% + 13%), transparent calc(50% + 13%));
+}
+
+.crossRed {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,  transparent calc(50% - 5.5%), #c8102e calc(50% - 5.5%), #c8102e calc(50% + 5.5%), transparent calc(50% + 5.5%)),
+    linear-gradient(to bottom, transparent calc(50% - 8%),   #c8102e calc(50% - 8%),   #c8102e calc(50% + 8%),   transparent calc(50% + 8%));
+}
+
+/* The magic: heavy blur + dark tint so it's ghostly, not garish */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 7, 0, 0.74);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}

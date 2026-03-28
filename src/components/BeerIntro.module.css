@@ -1,0 +1,200 @@
+/* ════════════════════════════════════════
+   BEER INTRO  —  drop-in splash screen
+════════════════════════════════════════ */
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .overlay { display: none !important; }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  cursor: pointer;
+  animation: introFadeIn 0.3s ease forwards;
+}
+
+.overlay.fadeOut {
+  animation: introFadeOut 0.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes introFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes introFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── Background pattern ── */
+.bgPattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(201, 168, 76, 0.03) 0px,
+      rgba(201, 168, 76, 0.03) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  pointer-events: none;
+}
+
+/* ── Pint glass container ── */
+.pintWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 40px rgba(201, 168, 76, 0.3));
+}
+
+/* Drop animation: starts -100vh above, drops down */
+.dropping {
+  animation: dropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dropIn {
+  0%   { transform: translateY(-80vh) rotate(-3deg); opacity: 0.8; }
+  70%  { transform: translateY(12px) rotate(1deg); }
+  85%  { transform: translateY(-6px) rotate(-0.5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* After landing — subtle breathe + glow pulse */
+.landed {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(201, 168, 76, 0.25)); }
+  50%       { filter: drop-shadow(0 0 60px rgba(201, 168, 76, 0.5)); }
+}
+
+/* ── Foam splash particles ── */
+.splashWrap {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 80px;
+  pointer-events: none;
+}
+
+.splashDrop {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(248, 240, 220, 0.9);
+  animation: splash 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center bottom;
+}
+.splashDrop:nth-child(even) { animation-delay: 0.06s; width: 4px; height: 4px; }
+
+@keyframes splash {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, -40px)) scale(0); }
+}
+
+.splashDrop:nth-child(1) { --sx: 0px;   --sy: -60px; }
+.splashDrop:nth-child(2) { --sx: 42px;  --sy: -42px; }
+.splashDrop:nth-child(3) { --sx: 60px;  --sy: 0px;   }
+.splashDrop:nth-child(4) { --sx: 42px;  --sy: 42px;  }
+.splashDrop:nth-child(5) { --sx: 0px;   --sy: 30px;  }
+.splashDrop:nth-child(6) { --sx: -42px; --sy: 42px;  }
+.splashDrop:nth-child(7) { --sx: -60px; --sy: 0px;   }
+.splashDrop:nth-child(8) { --sx: -42px; --sy: -42px; }
+
+/* ── Text reveal ── */
+.textWrap {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+
+.textWrap.textVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.introEyebrow {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(201, 168, 76, 0.7);
+  margin-bottom: 0.5rem;
+}
+
+.introTitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 600;
+  color: #f4ead0;
+  line-height: 1;
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.introSub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(201, 168, 76, 0.8);
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+
+/* ── Skip hint ── */
+.skipHint {
+  position: absolute;
+  bottom: 3rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(201, 168, 76, 0.35);
+  animation: blinkHint 1.5s ease-in-out infinite 1.5s;
+}
+
+@keyframes blinkHint {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.7; }
+}
+
+/* ── Progress bar ── */
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.progressFill {
+  height: 100%;
+  background: rgba(201, 168, 76, 0.6);
+  animation: progressRun 2.8s linear forwards;
+}
+
+@keyframes progressRun {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
